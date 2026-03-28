@@ -4,7 +4,7 @@ globs: "**/*.test.*, **/*.spec.*, **/tests/**, **/test/**, **/__tests__/**"
 
 # 🧪 Rule: Testing
 
-> Quy tắc viết test và coverage standards.
+> Rules for writing tests and coverage standards.
 
 ## Testing Pyramid
 
@@ -34,7 +34,7 @@ describe('[Module/Class]', () => {
   });
 });
 
-// Ví dụ:
+// Example:
 describe('UserService', () => {
   describe('createUser', () => {
     it('should create user successfully when valid data provided', ...);
@@ -64,21 +64,21 @@ it('should calculate total with discount', () => {
 
 ```
 ✅ DO:
-- Test behavior, KHÔNG test implementation
-- Mỗi test independent — không phụ thuộc thứ tự
-- Test data tự tạo, tự cleanup
-- One assertion per test (hoặc related assertions)
-- Descriptive names — đọc tên hiểu test gì
+- Test behavior, NOT implementation
+- Each test independent — not relying on execution order
+- Self-created, self-cleaned test data
+- One assertion per test (or related assertions)
+- Descriptive names — reading the name explains the test
 - Test edge cases: null, empty, boundary values
-- Bug fix = regression test trước, fix sau
+- Bug fix = regression test first, fix later
 
 ❌ DON'T:
-- Test private methods trực tiếp
-- Mock everything — chỉ mock external dependencies
-- Share state giữa tests (global variables)
-- Flaky tests — fix hoặc quarantine ngay
+- Test private methods directly
+- Mock everything — only mock external dependencies
+- Share state between tests (global variables)
+- Flaky tests — fix or quarantine immediately
 - Test framework/library internals
-- Skip tests mà không có lý do documented
+- Skip tests without a documented reason
 ```
 
 ## Test Types
@@ -101,7 +101,7 @@ it('should calculate total with discount', () => {
 ### E2E Test
 ```
 - Real: entire application stack
-- Mock: nothing (hoặc chỉ external payment)
+- Mock: nothing (or only external payments)
 - Speed: < 10s per test
 - Focus: critical user journeys only
 ```

@@ -4,7 +4,7 @@ globs: "**/.github/**, **/.gitlab-ci.*, **/Jenkinsfile, **/.husky/**"
 
 # 🔀 Rule: Git Workflow
 
-> Quy tắc Git Flow, branching, và commit conventions.
+> Rules for Git Flow, branching, and commit conventions.
 
 ## Branch Strategy
 
@@ -61,13 +61,13 @@ Examples:
 ## Commit Rules
 
 ```
-1. Mỗi commit = 1 logical change (atomic)
-2. Commit message bằng tiếng Anh
-3. Present tense: "add feature" KHÔNG "added feature"
+1. Each commit = 1 logical change (atomic)
+2. Commit messages must be in English
+3. Use present tense: "add feature" NOT "added feature"
 4. Lowercase first word after type
-5. Không ending period trong subject line
+5. No ending period in the subject line
 6. Body (optional): explain WHY, not WHAT
-7. Max 72 chars cho subject line
+7. Max 72 characters for the subject line
 ```
 
 ## Pull Request
@@ -108,9 +108,9 @@ Examples:
 
 ## Rules
 
-1. **Không push trực tiếp** vào `main` hoặc `develop`
-2. **Rebase before merge** — giữ history sạch
-3. **Squash commits** khi merge feature branch
-4. **Delete branch** sau khi merge
+1. **Do not push directly** to `main` or `develop`
+2. **Rebase before merge** — keep history clean
+3. **Squash commits** when merging feature branches
+4. **Delete branch** after merging
 5. **Tag releases** — `v1.0.0`, `v1.1.0`
 6. **Semver** — MAJOR.MINOR.PATCH

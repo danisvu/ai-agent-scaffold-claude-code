@@ -1,15 +1,15 @@
 # 🚀 Setup Guide
 
-> Hướng dẫn cài đặt và chạy dự án cho developer mới.
+> Setup and running instructions for new developers.
 
-## Yêu cầu hệ thống
+## System Requirements
 
-- [ ] Node.js ≥ 18 (hoặc runtime phù hợp)
+- [ ] Node.js ≥ 18 (or appropriate runtime)
 - [ ] Git ≥ 2.30
-- [ ] Docker & Docker Compose (optional, cho database local)
-- [ ] Editor: VS Code (khuyến khích) + Extensions
+- [ ] Docker & Docker Compose (optional, for local database)
+- [ ] Editor: VS Code (recommended) + Extensions
 
-### VS Code Extensions khuyến khích
+### Recommended VS Code Extensions
 
 - ESLint
 - Prettier
@@ -18,7 +18,7 @@
 - Thunder Client (API testing)
 - Database Client
 
-## Bước 1: Clone & Install
+## Step 1: Clone & Install
 
 ```bash
 # Clone repo
@@ -31,22 +31,22 @@ npm install       # Node.js
 # go mod download                  # Go
 ```
 
-## Bước 2: Environment Setup
+## Step 2: Environment Setup
 
 ```bash
 # Copy env template
 cp .env.example .env
 
-# Sửa .env với thông tin local:
+# Edit .env with local information:
 # - DATABASE_URL
 # - REDIS_URL
 # - JWT_SECRET (generate: openssl rand -hex 32)
 ```
 
-## Bước 3: Database Setup
+## Step 3: Database Setup
 
 ```bash
-# Option A: Docker (khuyến khích)
+# Option A: Docker (recommended)
 docker compose up -d
 
 # Option B: Local installation
@@ -59,17 +59,17 @@ npx prisma migrate dev    # Prisma
 # goose up                  # Go
 ```
 
-## Bước 4: Run Development Server
+## Step 4: Run Development Server
 
 ```bash
 # Start dev server
 npm run dev
 
-# Server chạy tại:
+# Server running at:
 # http://localhost:3000
 ```
 
-## Bước 5: Verify Setup
+## Step 5: Verify Setup
 
 ```bash
 # Run tests
@@ -79,15 +79,15 @@ npm test
 curl http://localhost:3000/health
 ```
 
-## Cấu trúc thư mục
+## Directory Structure
 
 ```
-[Mô tả cấu trúc thư mục cụ thể của dự án ở đây]
+[Describe the specific directory structure of the project here]
 ```
 
-## Scripts thường dùng
+## Common Scripts
 
-| Command | Mô tả |
+| Command | Description |
 |---|---|
 | `npm run dev` | Start development server |
 | `npm test` | Run tests |
@@ -99,27 +99,27 @@ curl http://localhost:3000/health
 
 ## Troubleshooting
 
-### Port đã bị sử dụng
+### Port already in use
 ```bash
 lsof -ti:3000 | xargs kill -9
 ```
 
 ### Database connection failed
 ```bash
-# Kiểm tra Docker container
+# Check Docker containers
 docker ps
 docker compose logs db
 
-# Kiểm tra connection string trong .env
+# Check connection string in .env
 ```
 
-### Dependencies lỗi
+### Dependency errors
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-## Tài liệu liên quan
+## Related Documentation
 
 - [Architecture](./architecture.md)
 - [API Documentation](./api-spec.md)

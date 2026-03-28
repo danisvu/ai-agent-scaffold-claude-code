@@ -4,13 +4,13 @@ globs: "**/controllers/**, **/routes/**, **/api/**, **/middleware/**"
 
 # 🌐 Rule: API Conventions
 
-> Quy tắc thiết kế API chuẩn RESTful.
+> Rules for designing RESTful APIs.
 
 ## URL Design
 
 ```
 # Format: /api/v[N]/[resource-plural]
-# Dùng nouns, KHÔNG dùng verbs
+# Use nouns, DO NOT use verbs
 
 ✅ GET  /api/v1/users
 ✅ POST /api/v1/users
@@ -19,18 +19,18 @@ globs: "**/controllers/**, **/routes/**, **/api/**, **/middleware/**"
 
 ❌ GET  /api/v1/getUsers
 ❌ POST /api/v1/createUser
-❌ GET  /api/v1/user/123        # phải plural
+❌ GET  /api/v1/user/123        # must be plural
 ```
 
 ## HTTP Methods
 
-| Method | Mục đích | Idempotent | Body |
+| Method | Purpose | Idempotent | Body |
 |---|---|---|---|
-| GET | Đọc resource | ✅ | Không |
-| POST | Tạo resource | ❌ | Có |
-| PUT | Replace toàn bộ | ✅ | Có |
-| PATCH | Update một phần | ❌ | Có |
-| DELETE | Xóa resource | ✅ | Không |
+| GET | Read resource | ✅ | No |
+| POST | Create resource | ❌ | Yes |
+| PUT | Replace entirely | ✅ | Yes |
+| PATCH | Partial update | ❌ | Yes |
+| DELETE | Delete resource | ✅ | No |
 
 ## Response Envelope
 
@@ -52,9 +52,9 @@ globs: "**/controllers/**, **/routes/**, **/api/**, **/middleware/**"
   "success": false,
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Dữ liệu không hợp lệ",
+    "message": "Invalid data",
     "details": [
-      { "field": "email", "message": "Email không đúng định dạng" }
+      { "field": "email", "message": "Email is improperly formatted" }
     ]
   }
 }
@@ -63,10 +63,10 @@ globs: "**/controllers/**, **/routes/**, **/api/**, **/middleware/**"
 ## Pagination
 
 ```
-# Cursor-based (recommended cho large datasets)
+# Cursor-based (recommended for large datasets)
 GET /api/v1/posts?cursor=abc123&limit=20
 
-# Offset-based (simpler, cho small datasets)
+# Offset-based (simpler, for small datasets)
 GET /api/v1/users?page=2&limit=20
 ```
 
@@ -100,11 +100,11 @@ Retry-After: 60
 
 ## Rules
 
-1. Luôn return JSON, kể cả errors
-2. Dùng HTTP status codes đúng ngữ nghĩa
-3. Pagination bắt buộc cho list endpoints
-4. Validate input ở API layer
-5. Version API từ ngày đầu tiên
-6. CORS config rõ ràng
-7. Rate limiting cho public APIs
-8. API documentation (OpenAPI/Swagger) luôn up-to-date
+1. Always return JSON, even for errors
+2. Use HTTP status codes with semantic meaning
+3. Pagination is required for list endpoints
+4. Validate input at the API layer
+5. Version your API from day one
+6. Clearly configure CORS
+7. Apply rate limiting to public APIs
+8. Keep API documentation (OpenAPI/Swagger) up-to-date

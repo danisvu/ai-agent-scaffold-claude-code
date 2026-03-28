@@ -4,11 +4,11 @@ globs: "**/config/**, **/infrastructure/**, **/docker-compose.*, **/Dockerfile, 
 
 # 🏛️ Rule: System Design
 
-> Quy tắc thiết kế hệ thống, scalability, và infrastructure.
+> Rules for system design, scalability, and infrastructure.
 
 ## Architecture Patterns
 
-### Monolith (khởi đầu)
+### Monolith (starting point)
 ```
 app/
 ├── controllers/    # HTTP handlers
@@ -17,9 +17,9 @@ app/
 ├── middleware/      # Cross-cutting concerns
 └── utils/          # Shared utilities
 ```
-> ✅ Bắt đầu với monolith. Migrate sang microservices KHI CẦN.
+> ✅ Start with a monolith. Migrate to microservices WHEN NEEDED.
 
-### Modular Monolith (scale tiếp)
+### Modular Monolith (scaling up)
 ```
 modules/
 ├── users/          # User module (self-contained)
@@ -30,8 +30,8 @@ modules/
 └── payments/       # Payment module
 ```
 
-### Microservices (khi thực sự cần)
-> Chỉ tách khi: team > 10 người, deploy frequency khác nhau, scale requirements khác nhau.
+### Microservices (when truly needed)
+> Only split when: team > 10 people, different deploy frequencies, different scaling requirements.
 
 ## Design Principles
 
@@ -42,11 +42,11 @@ modules/
 
 ### Caching Strategy
 ```
-1. Cache-Aside (Lazy Loading)  — phổ biến nhất
+1. Cache-Aside (Lazy Loading)  — most common
    Read: Check cache → miss → read DB → write cache → return
    
 2. Write-Through
-   Write: Write cache + DB đồng thời
+   Write: Write cache + DB simultaneously
    
 3. Write-Behind (Write-Back)
    Write: Write cache → async write DB
@@ -55,7 +55,7 @@ TTL Guidelines:
 - Static data (countries, categories): 24h
 - User profile: 1h
 - Session: 30 min
-- Real-time data: No cache hoặc 30s
+- Real-time data: No cache or 30s
 ```
 
 ### Queue Patterns
@@ -71,11 +71,11 @@ TTL Guidelines:
 - [ ] Stateless services (no server-side session storage)
 - [ ] Database connection pooling
 - [ ] Horizontal scaling ready (load balancer compatible)
-- [ ] Async operations cho heavy tasks (queues)
-- [ ] CDN cho static assets
-- [ ] Database read replicas cho read-heavy workloads
-- [ ] Rate limiting ở API gateway
-- [ ] Circuit breaker cho external service calls
+- [ ] Async operations for heavy tasks (queues)
+- [ ] CDN for static assets
+- [ ] Database read replicas for read-heavy workloads
+- [ ] Rate limiting at API gateway
+- [ ] Circuit breaker for external service calls
 
 ## Performance Targets
 

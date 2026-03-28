@@ -1,52 +1,52 @@
 ---
 name: review
-description: Code review checklist toàn diện — architecture, code quality, security, performance, testing.
-argument-hint: "[file path hoặc PR number]"
+description: Comprehensive code review checklist — architecture, code quality, security, performance, testing.
+argument-hint: "[file path or PR number]"
 ---
 
 # Code Review Checklist
 
 ## 1. 🏗️ Architecture & Design
 
-- [ ] Đúng layer (controller/service/repository)?
-- [ ] Single Responsibility — mỗi function/class làm 1 việc?
-- [ ] Không duplicate code (DRY)?
-- [ ] Có over-engineering không?
+- [ ] Correct layer (controller/service/repository)?
+- [ ] Single Responsibility — each function/class does one thing?
+- [ ] No duplicate code (DRY)?
+- [ ] Any over-engineering?
 
 ## 2. 📝 Code Quality
 
-- [ ] Tên biến/hàm descriptive, theo convention?
-- [ ] Functions ngắn (< 30 lines)?
+- [ ] Variable/function names descriptive and following conventions?
+- [ ] Functions short (< 30 lines)?
 - [ ] Nesting depth ≤ 3?
-- [ ] Comments cho WHY, không phải WHAT?
-- [ ] Không magic numbers — dùng constants?
-- [ ] Không console.log / debug code còn sót?
+- [ ] Comments explain WHY, not WHAT?
+- [ ] No magic numbers — uses constants?
+- [ ] No leftover console.log / debug code?
 
 ## 3. 🔒 Security
 
-- [ ] Input validation cho user input?
+- [ ] Input validation for user input?
 - [ ] SQL injection protection?
 - [ ] XSS protection?
-- [ ] Auth/authz checks đúng chỗ?
-- [ ] Sensitive data không log ra?
+- [ ] Auth/authz checks in place?
+- [ ] Sensitive data not logged?
 
 ## 4. ⚡ Performance
 
-- [ ] Database queries tối ưu (no N+1)?
-- [ ] Memoization/caching khi cần?
-- [ ] Không memory leak?
-- [ ] Pagination cho list queries?
+- [ ] Database queries optimized (no N+1)?
+- [ ] Memoization/caching where needed?
+- [ ] No memory leaks?
+- [ ] Pagination for list queries?
 
 ## 5. 🧪 Testing
 
-- [ ] Unit tests cho business logic mới?
-- [ ] Edge cases được test?
-- [ ] Test coverage không giảm?
+- [ ] Unit tests for new business logic?
+- [ ] Edge cases tested?
+- [ ] Test coverage not decreased?
 
 ## 6. 📚 Documentation
 
-- [ ] README/API docs cập nhật?
-- [ ] JSDoc cho public functions?
+- [ ] README/API docs updated?
+- [ ] JSDoc for public functions?
 
 ## Review Response Format
 

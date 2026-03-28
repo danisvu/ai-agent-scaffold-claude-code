@@ -1,29 +1,29 @@
 # 🔒 Rule: Security
 
-> ⚠️ CRITICAL — Quy tắc bảo mật bắt buộc.
+> ⚠️ CRITICAL — Mandatory security rules.
 
 ## Authentication
 
 ```
-1. Passwords PHẢI hash bằng bcrypt (cost ≥ 12) hoặc Argon2
+1. Passwords MUST be hashed using bcrypt (cost ≥ 12) or Argon2
 2. JWT tokens:
    - Access token: short-lived (15 min)
    - Refresh token: long-lived (7 days), stored httpOnly cookie
-   - Rotate refresh token mỗi lần sử dụng
+   - Rotate refresh token upon each use
 3. Session:
    - Secure, HttpOnly, SameSite=Strict cookies
-   - Regenerate session ID sau login
-4. MFA khuyến khích cho admin accounts
+   - Regenerate session ID after login
+4. MFA is recommended for admin accounts
 ```
 
 ## Input Validation
 
 ```
-1. VALIDATE MỌI INPUT từ client — KHÔNG TIN BẤT CỨ GÌ
-2. Whitelist approach: chỉ accept known-good input
+1. VALIDATE ALL INPUT from the client — TRUST NOTHING
+2. Whitelist approach: only accept known-good input
 3. Validate type, length, range, format
 4. Sanitize HTML input (DOMPurify / bleach)
-5. Parameterized queries — KHÔNG BAO GIỜ string concatenation cho SQL
+5. Parameterized queries — NEVER use string concatenation for SQL
 ```
 
 ## Common Vulnerabilities
@@ -46,7 +46,7 @@
 ### CSRF
 ```
 ✅ SameSite=Strict cookies
-✅ CSRF tokens cho forms
+✅ CSRF tokens for forms
 ✅ Verify Origin/Referer headers
 ```
 
@@ -65,11 +65,11 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 ## Secrets Management
 
 ```
-1. KHÔNG BAO GIỜ commit secrets vào git
-2. Dùng .env files (gitignored) cho local
-3. Dùng platform secrets (Vercel, Railway) cho production
-4. Rotate secrets định kỳ (90 ngày)
-5. Tách secrets theo environment (dev/staging/prod)
+1. NEVER commit secrets to git
+2. Use .env files (gitignored) for local development
+3. Use platform secrets (Vercel, Railway) for production
+4. Rotate secrets periodically (90 days)
+5. Separate secrets by environment (dev/staging/prod)
 ```
 
 ## Data Protection
@@ -78,7 +78,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 1. Encrypt sensitive data at rest (AES-256)
 2. HTTPS everywhere (TLS 1.2+)
 3. PII: minimize collection, encrypt storage
-4. Logs: KHÔNG log passwords, tokens, credit cards
+4. Logs: DO NOT log passwords, tokens, credit cards
 5. GDPR/Data privacy: right to deletion
 ```
 

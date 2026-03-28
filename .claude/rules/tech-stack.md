@@ -1,11 +1,11 @@
 # 🛠️ Rule: Tech Stack
 
-> Khai báo và quản lý tech stack được phê duyệt cho dự án.
+> Declare and manage the approved tech stack for the project.
 
-## ⚠️ QUAN TRỌNG
+## ⚠️ IMPORTANT
 
-> Sửa file này cho phù hợp với dự án cụ thể.
-> Đây là template — chọn stack phù hợp và xóa phần không dùng.
+> Modify this file to fit the specific project.
+> This is a template — select the appropriate stack and remove unused parts.
 
 ## Approved Stack
 
@@ -67,9 +67,9 @@
 
 ## Rules
 
-1. **Không thêm dependency mới** mà không có approval
-2. **Prefer built-in** trước khi thêm library
-3. **Kiểm tra bundle size** trước khi thêm frontend dependency
-4. **Security audit** — `npm audit` / `pip audit` định kỳ
-5. **Lock file** phải commit (package-lock.json / yarn.lock / pnpm-lock.yaml)
-6. **Version pinning** — dùng exact versions trong production
+1. **Do not add new dependencies** without approval
+2. **Prefer built-in** before adding a library
+3. **Check bundle size** before adding frontend dependencies
+4. **Security audit** — `npm audit` / `pip audit` periodically
+5. **Lock file** must be committed (package-lock.json / yarn.lock / pnpm-lock.yaml)
+6. **Version pinning** — use exact versions in production

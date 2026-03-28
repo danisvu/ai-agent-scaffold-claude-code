@@ -1,12 +1,12 @@
 # 📛 Rule: Naming Conventions
 
-> Quy tắc đặt tên thống nhất cho mọi thực thể trong dự án.
+> Unified naming rules for all entities in the project.
 
-## Biến môi trường
+## Environment Variables
 
 ```bash
 # Format: UPPER_SNAKE_CASE
-# Prefix theo nhóm
+# Prefix by group
 APP_NAME=my-app
 APP_ENV=production
 APP_PORT=3000
@@ -36,7 +36,7 @@ users, order_items, product_categories
 -- Columns: snake_case
 first_name, created_at, is_active, total_amount
 
--- Primary key: id (UUID hoặc bigint auto-increment)
+-- Primary key: id (UUID or bigint auto-increment)
 -- Foreign key: [table_singular]_id
 user_id, order_id, category_id
 

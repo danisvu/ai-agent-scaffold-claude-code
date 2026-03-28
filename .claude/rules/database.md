@@ -4,19 +4,19 @@ globs: "**/models/**, **/migrations/**, **/repositories/**, **/prisma/**, **/sch
 
 # 🗄️ Rule: Database
 
-> Quy tắc thiết kế database, queries, và migrations.
+> Rules for database design, queries, and migrations.
 
 ## Schema Design
 
-### Bắt buộc cho mọi table
+### Mandatory for all tables
 
 ```sql
--- Mọi table phải có:
+-- All tables must have:
 id          UUID PRIMARY KEY DEFAULT gen_random_uuid()
 created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 
--- Soft delete (khuyến khích):
+-- Soft delete (recommended):
 deleted_at  TIMESTAMPTZ NULL
 ```
 
@@ -45,47 +45,47 @@ deleted_at  TIMESTAMPTZ NULL
 
 ### Index Strategy
 ```
--- Index tự động: Primary key, Unique constraints
--- Cần tạo thủ công:
-1. Foreign keys (luôn tạo index)
-2. Columns dùng trong WHERE frequently
-3. Columns dùng trong ORDER BY
-4. Composite indexes cho multi-column queries
+-- Auto indexes: Primary key, Unique constraints
+-- Manual indexes:
+1. Foreign keys (always index them)
+2. Columns frequently used in WHERE clauses
+3. Columns used in ORDER BY
+4. Composite indexes for multi-column queries
 
--- Thứ tự composite index quan trọng:
+-- Order in composite index matters:
 CREATE INDEX idx_orders_status_date ON orders(status, created_at);
--- Query WHERE status = X AND created_at > Y → ✅ dùng index
--- Query WHERE created_at > Y → ❌ không dùng index (sai thứ tự)
+-- Query WHERE status = X AND created_at > Y → ✅ uses index
+-- Query WHERE created_at > Y → ❌ doesn't use index (wrong order)
 ```
 
 ## Migrations
 
 ```
 Rules:
-1. Mỗi migration làm 1 việc — không gộp nhiều changes
-2. Migration phải reversible (có rollback plan)
-3. KHÔNG modify migration đã chạy trên production
-4. Test migration trên staging trước production
-5. Backup database TRƯỚC KHI chạy migration trên production
-6. Tên migration descriptive: 20240101_add_role_column_to_users
+1. One migration does ONE thing — do not bundle multiple changes
+2. Migration must be reversible (have a rollback plan)
+3. DO NOT modify an executed migration in production
+4. Test migrations in staging before production
+5. Backup database BEFORE running migrations in production
+6. Migration names should be descriptive: 20240101_add_role_column_to_users
 ```
 
 ## Transaction Rules
 
 ```
-1. Dùng transaction cho operations cần atomicity
-2. Giữ transaction ngắn nhất có thể
-3. Không gọi external APIs trong transaction
-4. Handle deadlock: retry với exponential backoff
-5. Set transaction timeout
+1. Use transactions for operations requiring atomicity
+2. Keep transactions as short as possible
+3. Do not call external APIs within a transaction
+4. Handle deadlocks: retry with exponential backoff
+5. Set transaction timeouts
 ```
 
 ## Pagination
 
 ```
--- Offset (simple, chấp nhận cho < 100k records)
+-- Offset (simple, acceptable for < 100k records)
 SELECT * FROM users ORDER BY id LIMIT 20 OFFSET 40;
 
--- Cursor-based (recommended cho large datasets)
+-- Cursor-based (recommended for large datasets)
 SELECT * FROM users WHERE id > $cursor ORDER BY id LIMIT 20;
 ```

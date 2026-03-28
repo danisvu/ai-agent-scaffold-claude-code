@@ -1,18 +1,18 @@
 # 🎨 Rule: Code Style
 
-> Quy tắc format và style thống nhất cho toàn dự án.
+> Unified formatting and style rules for the entire project.
 
 ## General Formatting
 
 - **Indentation:** 2 spaces (JavaScript/TypeScript) | 4 spaces (Python)
-- **Line length:** Tối đa 100 chars (khuyến khích 80)
-- **Trailing commas:** Luôn dùng trong multiline
-- **Semicolons:** Theo convention của project (consistent)
-- **Quotes:** Single quotes cho JS/TS, double quotes cho JSON
+- **Line length:** Maximum 100 chars (80 preferred)
+- **Trailing commas:** Always use in multiline
+- **Semicolons:** Follow project convention (be consistent)
+- **Quotes:** Single quotes for JS/TS, double quotes for JSON
 
 ## Naming Conventions
 
-| Type | Convention | Ví dụ |
+| Type | Convention | Example |
 |---|---|---|
 | Variables | camelCase | `userName`, `orderTotal` |
 | Functions | camelCase | `getUserById()`, `calculateTax()` |
@@ -28,14 +28,14 @@
 ## File Organization
 
 ```
-// Thứ tự imports
+// Import order
 1. External libraries (node_modules)
 2. Internal modules (@/...)
 3. Relative imports (./...)
 4. Types/interfaces
 5. Styles/assets
 
-// Thứ tự trong file
+// File content order
 1. Types / Interfaces
 2. Constants
 3. Helper functions (private)
@@ -49,4 +49,4 @@
 - **Go:** gofmt (built-in)
 - **Rust:** rustfmt (built-in)
 
-> 💡 Cấu hình Prettier/ESLint trong project root, không dùng config mặc định.
+> 💡 Configure Prettier/ESLint in the project root, do not use default config.

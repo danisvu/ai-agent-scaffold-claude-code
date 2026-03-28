@@ -1,6 +1,6 @@
 # 📡 API Specification
 
-> Template mô tả API endpoints — cập nhật khi thêm/sửa API.
+> API endpoints description template — update when adding/modifying APIs.
 
 ## Base URL
 
@@ -76,7 +76,7 @@ Authorization: Bearer <jwt_access_token>
 // Error 400
 {
   "success": false,
-  "error": { "code": "VALIDATION_ERROR", "message": "Email đã tồn tại" }
+  "error": { "code": "VALIDATION_ERROR", "message": "Email already exists" }
 }
 ```
 

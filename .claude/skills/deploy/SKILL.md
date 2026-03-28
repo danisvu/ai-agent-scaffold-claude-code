@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Quy trình triển khai ứng dụng — pre-checks, deployment, verification, rollback.
+description: Application deployment pipeline — pre-checks, deployment, verification, rollback.
 argument-hint: "[staging|production]"
 disable-model-invocation: true
 ---
@@ -39,10 +39,10 @@ git push origin main --tags
 ```bash
 curl -sf https://your-app.com/health | jq .
 npm run test:smoke
-# Monitor error rate 5 phút đầu
+# Monitor error rate for the first 5 minutes
 ```
 
-## 5. Rollback (nếu cần)
+## 5. Rollback (if needed)
 
 ```bash
 git revert HEAD && git push origin main

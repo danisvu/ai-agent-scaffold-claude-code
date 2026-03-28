@@ -1,11 +1,11 @@
 # 🏗️ Architecture Document
 
-> Tài liệu kiến trúc hệ thống — cập nhật khi architecture thay đổi.
+> System architecture document — update when architecture changes.
 
 ## Overview
 
 ```
-[Mô tả tổng quan kiến trúc hệ thống ở đây]
+[Overview description of the system architecture here]
 ```
 
 ## System Architecture Diagram
@@ -27,13 +27,13 @@
 ## Components
 
 ### [Component 1]
-- **Purpose:** [Mục đích]
+- **Purpose:** [Purpose]
 - **Tech:** [Technology]
 - **Scaling:** [Horizontal/Vertical]
 - **Dependencies:** [What it depends on]
 
 ### [Component 2]
-- **Purpose:** [Mục đích]
+- **Purpose:** [Purpose]
 - **Tech:** [Technology]
 - **Scaling:** [Horizontal/Vertical]
 - **Dependencies:** [What it depends on]
@@ -53,10 +53,10 @@
 
 | ID | Title | Status | Date |
 |---|---|---|---|
-| ADR-001 | [Quyết định 1] | Accepted | YYYY-MM-DD |
-| ADR-002 | [Quyết định 2] | Proposed | YYYY-MM-DD |
+| ADR-001 | [Decision 1] | Accepted | YYYY-MM-DD |
+| ADR-002 | [Decision 2] | Proposed | YYYY-MM-DD |
 
-> Chi tiết ADR xem tại `.claude/agents/planner.md`
+> For ADR details, see `.claude/agents/planner.md`
 
 ## Infrastructure
 

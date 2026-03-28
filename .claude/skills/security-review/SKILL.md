@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Audit bảo mật toàn diện — authentication, input validation, secrets, dependencies.
+description: Comprehensive security audit — authentication, input validation, secrets, dependencies.
 argument-hint: "[full|quick]"
 disable-model-invocation: true
 ---
@@ -9,29 +9,29 @@ disable-model-invocation: true
 
 ## 1. 🔐 Authentication & Authorization
 
-- [ ] Passwords hashed bằng bcrypt (cost ≥ 12) hoặc Argon2
+- [ ] Passwords hashed with bcrypt (cost ≥ 12) or Argon2
 - [ ] JWT: access token 15m, refresh token 7d, rotation
 - [ ] Cookies: Secure, HttpOnly, SameSite=Strict
-- [ ] Session regenerate sau login
-- [ ] Authorization checks ở mọi endpoint
-- [ ] Account lockout sau N lần login fail
+- [ ] Session regenerated after login
+- [ ] Authorization checks on every endpoint
+- [ ] Account lockout after N failed login attempts
 
 ## 2. 🛡️ Input Validation
 
-- [ ] Mọi user input validated server-side
+- [ ] All user input validated server-side
 - [ ] SQL injection protection (parameterized queries)
 - [ ] XSS prevention (output encoding, CSP header)
 - [ ] CSRF protection (SameSite cookies / tokens)
 - [ ] File upload validation (type, size, content)
-- [ ] Rate limiting trên auth endpoints
+- [ ] Rate limiting on auth endpoints
 
 ## 3. 🔑 Secrets & Configuration
 
-- [ ] Không secrets trong source code
-- [ ] .env files trong .gitignore
-- [ ] API keys rotated định kỳ (90 ngày)
-- [ ] Debug mode OFF trong production
-- [ ] Error messages không leak internal info
+- [ ] No secrets in source code
+- [ ] .env files in .gitignore
+- [ ] API keys rotated periodically (90 days)
+- [ ] Debug mode OFF in production
+- [ ] Error messages do not leak internal info
 
 ## 4. 📡 Security Headers
 
@@ -51,7 +51,7 @@ disable-model-invocation: true
 
 - [ ] Sensitive data encrypted at rest
 - [ ] HTTPS everywhere (TLS 1.2+)
-- [ ] Logs không chứa passwords, tokens, credit cards
+- [ ] Logs do not contain passwords, tokens, credit cards
 - [ ] PII minimized
 
 ## Report Template
@@ -61,8 +61,8 @@ disable-model-invocation: true
 ### Summary: Critical: X | High: X | Medium: X | Low: X
 ### Findings
 #### [FINDING-001] [Severity]
-**Issue:** [Mô tả]
-**Impact:** [Ảnh hưởng]
-**Fix:** [Cách sửa]
+**Issue:** [Description]
+**Impact:** [Impact]
+**Fix:** [Remediation]
 **Status:** Open | Fixed
 ```

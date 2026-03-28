@@ -1,21 +1,21 @@
 # Project
 
-- **Tên**: ai-agent-scaffold-claude-code-vn
-- **Mô tả**: Universal project scaffold tối ưu cho Claude Code (Bản Tiếng Việt)
-- **Stack**: <!-- ⚠️ THAY THẾ: Điền tech stack cụ thể, VD: Next.js 15, TypeScript, Prisma, PostgreSQL, Redis -->
+- **Name**: ai-agent-scaffold-claude-code
+- **Description**: Universal project scaffold optimized for Claude Code
+- **Stack**: <!-- ⚠️ REPLACE: Fill in your specific tech stack, e.g.: Next.js 15, TypeScript, Prisma, PostgreSQL, Redis -->
 
 ## Codebase Map
 
 ```
-<!-- ⚠️ THAY THẾ: Cập nhật cấu trúc thư mục cụ thể khi khởi tạo dự án -->
+<!-- ⚠️ REPLACE: Update with your specific directory structure when initializing a project -->
 ```
 
 ## Coding Conventions
 
-- TypeScript strict mode, không dùng `any`
-- Functional components, không class components
-- camelCase cho biến/hàm, PascalCase cho class/component
-- Error handling bằng custom AppError class
+- TypeScript strict mode, no `any`
+- Functional components, no class components
+- camelCase for variables/functions, PascalCase for classes/components
+- Error handling with custom AppError class
 - Structured logging (JSON format)
 
 ## Essential Commands
@@ -29,14 +29,14 @@ npm run build     # Build production
 
 ## Constraints & Pitfalls
 
-- KHÔNG commit secrets vào git — dùng .env (gitignored)
-- KHÔNG push trực tiếp vào `main` — luôn tạo branch
-- KHÔNG swallow errors — catch phải handle hoặc re-throw
-- KHÔNG dùng `console.log` — dùng logger
-- KHÔNG tạo migration mới mà sửa migration cũ đã chạy
+- DO NOT commit secrets to git — use .env (gitignored)
+- DO NOT push directly to `main` — always create a branch
+- DO NOT swallow errors — catch must handle or re-throw
+- DO NOT use `console.log` — use logger
+- DO NOT create new migrations that modify already-executed migrations
 
-## Tài liệu
+## Documentation
 
-- Kiến trúc: `docs/architecture.md`
+- Architecture: `docs/architecture.md`
 - API Spec: `docs/api-spec.md`
 - Setup: `docs/setup-guide.md`

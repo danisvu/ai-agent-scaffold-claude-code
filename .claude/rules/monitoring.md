@@ -4,17 +4,17 @@ globs: "**/logger/**, **/logging/**, **/monitoring/**, **/health/**, **/metrics/
 
 # 📊 Rule: Monitoring & Logging
 
-> Quy tắc monitoring, alerting, và logging.
+> Rules for monitoring, alerting, and logging.
 
 ## Logging
 
 ### Log Levels
-| Level | Khi nào dùng | Ví dụ |
+| Level | When to use | Example |
 |---|---|---|
-| ERROR | Lỗi cần fix ngay | Database connection failed |
-| WARN | Vấn đề tiềm ẩn | Retry attempt 3/5, Deprecated API call |
+| ERROR | Bug needs immediate fixing | Database connection failed |
+| WARN | Potential issue | Retry attempt 3/5, Deprecated API call |
 | INFO | Business events | User registered, Order placed, Payment processed |
-| DEBUG | Chi tiết kỹ thuật | Query executed in 45ms, Cache hit for key X |
+| DEBUG | Technical details | Query executed in 45ms, Cache hit for key X |
 
 ### Structured Logging Format
 ```json
@@ -95,7 +95,7 @@ P2 (Slack notification):
 - SSL certificate expiring < 30 days
 ```
 
-## Tools (chọn theo stack)
+## Tools (choose according to stack)
 
 - **Logging:** Pino, Winston, Python logging, Loki
 - **Metrics:** Prometheus, DataDog, New Relic

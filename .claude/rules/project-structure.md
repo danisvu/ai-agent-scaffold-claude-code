@@ -4,14 +4,14 @@ globs: "**/package.json, **/tsconfig.json, **/pyproject.toml, **/go.mod, **/Carg
 
 # 📂 Rule: Project Structure
 
-> Quy tắc tổ chức thư mục và file cho dự án.
+> Rules for organizing directories and files in the project.
 
-## Nguyên tắc
+## Principles
 
-1. **Flat > Nested** — tránh nesting quá 4 levels
-2. **Colocation** — file liên quan nằm cạnh nhau
-3. **Predictable** — dev mới phải đoán được file nào ở đâu
-4. **Scalable** — structure phải work khi project lớn lên
+1. **Flat > Nested** — avoid nesting deeper than 4 levels
+2. **Colocation** — related files should be grouped together
+3. **Predictable** — a new developer should be able to guess where a file belongs
+4. **Scalable** — the structure must work as the project grows
 
 ## Structure By Tech Stack
 
@@ -64,19 +64,19 @@ project/
 
 ## File Naming Rules
 
-| Type | Convention | Ví dụ |
+| Type | Convention | Example |
 |---|---|---|
 | Component | PascalCase | `UserProfile.tsx` |
 | Utility | kebab-case | `date-utils.ts` |
-| Test | *.test.* hoặc *.spec.* | `user.service.test.ts` |
+| Test | *.test.* or *.spec.* | `user.service.test.ts` |
 | Type/Interface | PascalCase | `User.types.ts` |
 | Config | kebab-case | `database.config.ts` |
 | Middleware | kebab-case | `auth.middleware.ts` |
 | Migration | timestamp prefix | `20240101_create_users.sql` |
 
-## Quan trọng
+## Important Notes
 
-- **Không tạo thư mục trống** — tạo khi có file đầu tiên
-- **Index files** — dùng `index.ts` cho barrel exports, nhưng KHÔNG lạm dụng
-- **Tách concerns** — UI / Logic / Data access giữ riêng biệt
-- **Shared code** → `lib/` hoặc `utils/`, KHÔNG duplicate
+- **Do not create empty directories** — create them when you have the first file
+- **Index files** — use `index.ts` for barrel exports, but DO NOT overuse them
+- **Separation of concerns** — keep UI / Logic / Data access distinct
+- **Shared code** → `lib/` or `utils/`, DO NOT duplicate
